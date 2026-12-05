@@ -31,11 +31,11 @@ export const metadata: Metadata = {
     template: "%s — ABYSS",
   },
   description:
-    "Descend through the five depth zones of the ocean in an immersive 3D marine science experience. Discover species, explore the science and test your knowledge.",
+    "Descend through the five depth zones of the ocean with real photographs and published marine science. Discover species, explore the science and test your knowledge.",
   keywords: [
     "ocean exploration",
     "marine biology",
-    "interactive 3D",
+    "deep sea animals",
     "deep sea",
     "ocean zones",
     "marine science",

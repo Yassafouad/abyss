@@ -80,8 +80,8 @@ const SOURCED = [
 
 const SIMULATED = [
   {
-    title: "The 3D ocean",
-    body: "The explorer is a procedural, stylised interpretation built from geometry and code. It is not a photograph, a sonar scan or a to-scale vertical slice of the ocean.",
+    title: "The dive",
+    body: "The dive is a scrolling journey through the five zones. Scroll distance is not to scale: each zone gets similar space so every layer can be read.",
     icon: Waves,
   },
   {
@@ -90,8 +90,8 @@ const SIMULATED = [
     icon: Gauge,
   },
   {
-    title: "Creature illustrations",
-    body: "The 2D glyphs and 3D models are interpretive reconstructions based on general anatomy. They are designed to communicate form and ecology, not to be exact scientific models.",
+    title: "Photographs",
+    body: "Photos come from NOAA and contributors on Wikimedia Commons under free licences. When no free photo of the exact species exists, a close relative is shown and the caption says so.",
     icon: Sparkles,
   },
   {
@@ -105,7 +105,7 @@ const LIMITS = [
   "The field guide is a curated sample of species, not an exhaustive catalogue of marine life. A missing species is not a claim that it does not exist.",
   "Conservation statuses refer to global IUCN Red List assessments where available. Regional populations can differ, and assessments can change after publication.",
   "Depth ranges are broad guides. Many animals move through multiple zones, and observed ranges can extend beyond the bands used in this experience.",
-  "The 3D environment is not to scale. Camera movement and zone transitions are compressed for usability and atmosphere.",
+  "The dive is not to scale. Each zone gets similar space on the page, although the deeper zones are far thicker.",
   "Educational models are simplified and are not suitable for dive planning, engineering, navigation or safety-critical decisions.",
   "Taxonomy is revised continuously. Scientific names here reflect the cited sources at the time of writing and may change.",
 ];
@@ -130,7 +130,7 @@ export default function AboutPage() {
               </li>
               <li className="flex gap-2.5">
                 <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-aqua" />
-                Procedural art and modelled readings, clearly labelled.
+                Credited photos and modelled readings, clearly labelled.
               </li>
               <li className="flex gap-2.5">
                 <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-aqua" />
@@ -139,7 +139,7 @@ export default function AboutPage() {
             </ul>
             <div className="mt-5 flex items-center gap-2 border-t border-white/[0.07] pt-4">
               <Database size={10} className="text-aqua/55" />
-              <span className="font-mono text-[6.5px] uppercase tracking-[0.13em] text-mist/30">
+              <span className="font-mono text-[9.5px] uppercase tracking-[0.13em] text-mist/30">
                 {CREATURES.length} species · {SCIENTIFIC_FACTS.length} references
                 · {QUIZZES.length} challenges
               </span>
@@ -147,7 +147,7 @@ export default function AboutPage() {
           </div>
         }
       >
-        <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[7.5px] uppercase tracking-[0.15em] text-mist/35">
+        <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.15em] text-mist/35">
           <span>NOAA · Smithsonian · WHOI · MBARI · WoRMS · IUCN</span>
           <span>Independent educational project</span>
         </div>
@@ -221,7 +221,7 @@ export default function AboutPage() {
                     <span className="flex h-10 w-10 items-center justify-center rounded-full border border-aqua/20 bg-aqua/[0.04] text-aqua/70">
                       <Icon size={16} strokeWidth={1.4} />
                     </span>
-                    <span className="font-mono text-[7px] uppercase tracking-[0.18em] text-mist/25">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-mist/25">
                       0{index + 1}
                     </span>
                   </div>
@@ -290,7 +290,7 @@ export default function AboutPage() {
                     <h3 className="font-display text-2xl font-light text-foam/85">
                       {item.title}
                     </h3>
-                    <span className="ml-auto rounded-full border border-white/10 px-2 py-0.5 font-mono text-[6px] uppercase tracking-[0.13em] text-mist/30">
+                    <span className="ml-auto rounded-full border border-white/10 px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.13em] text-mist/30">
                       Interpretive
                     </span>
                   </div>
@@ -318,7 +318,7 @@ export default function AboutPage() {
               </p>
               <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-amber-200/20 bg-amber-200/[0.035] px-3 py-1.5">
                 <AlertTriangle size={10} className="text-amber-100/60" />
-                <span className="font-mono text-[7px] uppercase tracking-[0.13em] text-amber-100/55">
+                <span className="font-mono text-[10px] uppercase tracking-[0.13em] text-amber-100/55">
                   Educational use only
                 </span>
               </div>
@@ -327,7 +327,7 @@ export default function AboutPage() {
             <ul className="divide-y divide-white/[0.07] border-y border-white/[0.07]">
               {LIMITS.map((limit, index) => (
                 <li key={limit} className="flex gap-4 py-4">
-                  <span className="font-mono text-[7px] text-mist/25">
+                  <span className="font-mono text-[10px] text-mist/25">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <p className="text-[11px] leading-relaxed text-mist/50">
@@ -372,8 +372,8 @@ export default function AboutPage() {
               },
               {
                 icon: Gauge,
-                title: "Graceful fallback",
-                body: "If WebGL is unavailable, the explorer shows a clear fallback rather than a blank canvas.",
+                title: "Light pages",
+                body: "Photos are compressed WebP sized for each screen and load as you scroll, so the site stays quick on mobile data.",
               },
             ].map((item) => {
               const Icon = item.icon;
@@ -391,7 +391,7 @@ export default function AboutPage() {
             })}
           </div>
 
-          <p className="mt-5 max-w-3xl font-mono text-[6.5px] leading-relaxed tracking-[0.08em] text-mist/20">
+          <p className="mt-5 max-w-3xl font-mono text-[9.5px] leading-relaxed tracking-[0.08em] text-mist/20">
             No analytics, advertising identifiers or third-party behavioural
             tracking are included in this experience. External source links open
             in new tabs and are governed by the destination site&apos;s policies.
@@ -459,7 +459,7 @@ export default function AboutPage() {
               <div className="flex flex-col items-start gap-3 lg:items-end">
                 <Link href="/explorer" className="btn-primary group">
                   <Compass size={13} />
-                  Enter the explorer
+                  Start the dive
                   <ArrowDown
                     size={13}
                     className="transition-transform group-hover:translate-y-0.5"
@@ -467,7 +467,7 @@ export default function AboutPage() {
                 </Link>
                 <Link
                   href="/science"
-                  className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-mist/40 transition-colors hover:text-foam"
+                  className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-mist/40 transition-colors hover:text-foam"
                 >
                   Read the science
                   <ArrowUpRight size={11} />

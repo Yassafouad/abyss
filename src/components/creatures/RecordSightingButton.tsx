@@ -21,7 +21,7 @@ export function RecordSightingButton({
       <span
         className={cn(
           "inline-flex items-center justify-center gap-2 rounded-full border border-aqua/30 bg-aqua/[0.07] font-mono uppercase tracking-[0.16em] text-aqua/80",
-          compact ? "px-4 py-2 text-[7.5px]" : "px-5 py-3 text-[8px]",
+          compact ? "px-4 py-2 text-[10px]" : "px-5 py-3 text-[10.5px]",
         )}
       >
         <Check size={12} strokeWidth={1.6} />
@@ -34,7 +34,7 @@ export function RecordSightingButton({
     <button
       type="button"
       onClick={() => recordSighting(creatureId)}
-      className={cn("btn-primary", compact && "!px-4 !py-2 !text-[7.5px]")}
+      className={cn("btn-primary", compact && "!px-4 !py-2 !text-[10px]")}
     >
       <Compass size={13} strokeWidth={1.5} />
       Record sighting

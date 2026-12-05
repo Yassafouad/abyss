@@ -73,11 +73,11 @@ export function QuizArena() {
         <div className="flex flex-col justify-between gap-5 border-b border-white/[0.08] pb-7 sm:flex-row sm:items-end">
           <div>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-mono text-[7px] uppercase tracking-[0.19em] text-aqua/65">
+              <span className="font-mono text-[10px] uppercase tracking-[0.19em] text-aqua/65">
                 {activeQuiz.level} challenge
               </span>
               <span className="h-1 w-1 rounded-full bg-mist/25" />
-              <span className="font-mono text-[7px] uppercase tracking-[0.16em] text-mist/30">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-mist/30">
                 {activeQuiz.subtitle}
               </span>
             </div>
@@ -88,7 +88,7 @@ export function QuizArena() {
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <div className="text-right">
-              <p className="font-mono text-[6.5px] uppercase tracking-[0.15em] text-mist/30">
+              <p className="font-mono text-[9.5px] uppercase tracking-[0.15em] text-mist/30">
                 Running score
               </p>
               <p className="data-value mt-1 text-sm text-foam/80">
@@ -98,7 +98,7 @@ export function QuizArena() {
             <button
               type="button"
               onClick={resetSession}
-              className="inline-flex items-center gap-2 font-mono text-[7.5px] uppercase tracking-[0.15em] text-mist/35 transition-colors hover:text-foam"
+              className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.15em] text-mist/35 transition-colors hover:text-foam"
             >
               <ArrowLeft size={10} />
               Leave
@@ -163,7 +163,7 @@ export function QuizArena() {
                   </span>
                 </li>
               </ul>
-              <p className="mt-4 border-t border-white/[0.07] pt-3 font-mono text-[6.5px] leading-relaxed tracking-[0.07em] text-mist/25">
+              <p className="mt-4 border-t border-white/[0.07] pt-3 font-mono text-[9.5px] leading-relaxed tracking-[0.07em] text-mist/25">
                 XP is awarded for improving your personal best. Perfect scores
                 receive a one-time bonus.
               </p>
@@ -178,7 +178,7 @@ export function QuizArena() {
               <div className="mt-4 flex flex-col items-start gap-2">
                 <Link
                   href="/encyclopedia"
-                  className="inline-flex items-center gap-1.5 font-mono text-[7px] uppercase tracking-[0.14em] text-aqua/60 transition-colors hover:text-aqua"
+                  className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-aqua/60 transition-colors hover:text-aqua"
                 >
                   <BookOpen size={10} />
                   Open field guide
@@ -186,7 +186,7 @@ export function QuizArena() {
                 </Link>
                 <Link
                   href="/science"
-                  className="inline-flex items-center gap-1.5 font-mono text-[7px] uppercase tracking-[0.14em] text-mist/40 transition-colors hover:text-foam"
+                  className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-mist/40 transition-colors hover:text-foam"
                 >
                   <FlaskConical size={10} />
                   Read the science
@@ -198,11 +198,11 @@ export function QuizArena() {
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] pt-4">
-          <p className="inline-flex items-center gap-1.5 font-mono text-[6.5px] uppercase tracking-[0.14em] text-mist/25">
+          <p className="inline-flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-mist/25">
             <Compass size={9} />
             Field challenge · local progress
           </p>
-          <p className="font-mono text-[6.5px] uppercase tracking-[0.14em] text-mist/25">
+          <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-mist/25">
             {session.revealed ? "Reviewing" : "In progress"} · {xp} XP total
           </p>
         </div>
@@ -224,7 +224,7 @@ export function QuizArena() {
               <span className="data-value text-4xl text-foam">
                 {summary.completedQuizCount}
               </span>
-              <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-mist/35">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-mist/35">
                 / {summary.totalQuizzes} completed
               </span>
             </p>
@@ -237,7 +237,7 @@ export function QuizArena() {
               />
             </div>
             <div className="mt-4 flex items-center justify-between gap-3">
-              <span className="font-mono text-[7px] uppercase tracking-[0.13em] text-mist/35">
+              <span className="font-mono text-[10px] uppercase tracking-[0.13em] text-mist/35">
                 Expedition XP
               </span>
               <span className="data-value inline-flex items-center gap-1.5 text-[10px] text-aqua/80">
@@ -248,7 +248,7 @@ export function QuizArena() {
           </div>
         }
       >
-        <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[7.5px] uppercase tracking-[0.15em] text-mist/35">
+        <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.15em] text-mist/35">
           <span>15 questions</span>
           <span>Instant explanations</span>
           <span>Local progress only</span>

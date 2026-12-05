@@ -38,10 +38,10 @@ export default function NotFound() {
               </Link>
               <Link href="/explorer" className="btn-quiet">
                 <Waves size={12} />
-                Open the explorer
+                Start the dive
               </Link>
             </div>
-            <div className="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-2 font-mono text-[7px] uppercase tracking-[0.15em] text-mist/25">
+            <div className="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.15em] text-mist/25">
               <span>404</span>
               <span>Depth unknown</span>
               <span>Try the field guide</span>

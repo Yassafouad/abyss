@@ -5,9 +5,6 @@ export type ZoneId =
   | "abyssal"
   | "hadal";
 
-export type CameraMode = "free" | "focus" | "cinematic";
-export type ExplorationMode = "intro" | "descending" | "exploring";
-
 export type ConservationStatus =
   | "Least Concern"
   | "Near Threatened"

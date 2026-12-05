@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowDown, Compass, MousePointer2, Waves } from "lucide-react";
-import { OceanCanvas } from "@/components/explorer/OceanCanvas";
+import { ArrowDown, Compass, Waves } from "lucide-react";
+import { CreaturePhoto, PhotoCredit } from "@/components/creatures/CreaturePhoto";
 
 const DEPTH_TICKS = [
   { label: "0", note: "Surface" },
@@ -15,13 +15,13 @@ export function HomeHero() {
   return (
     <section className="relative flex min-h-[100svh] flex-col overflow-hidden">
       <div className="absolute inset-0">
-        <OceanCanvas mode="hero" />
+        <CreaturePhoto id="bottlenose-dolphin" sizes="100vw" priority decorative className="object-[60%_center]" />
       </div>
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(2,7,11,0.62) 0%, rgba(2,7,11,0.12) 34%, rgba(2,7,11,0.08) 58%, rgba(2,7,11,0.92) 100%), radial-gradient(ellipse at 55% 48%, transparent 20%, rgba(2,7,11,0.34) 100%)",
+            "linear-gradient(90deg, rgba(2,7,11,0.82) 0%, rgba(2,7,11,0.45) 45%, rgba(2,7,11,0.1) 75%), linear-gradient(180deg, rgba(2,7,11,0.5) 0%, rgba(2,7,11,0) 30%, rgba(2,7,11,0) 60%, rgba(2,7,11,0.95) 100%)",
         }}
         aria-hidden="true"
       />
@@ -36,11 +36,11 @@ export function HomeHero() {
             <div className="flex flex-wrap items-center gap-4">
               <span className="inline-flex items-center gap-2 rounded-full border border-aqua/20 bg-aqua/[0.04] px-3 py-1.5">
                 <span className="h-1 w-1 animate-pulse-soft rounded-full bg-aqua shadow-[0_0_10px_rgba(127,231,220,0.9)]" />
-                <span className="font-mono text-[8px] uppercase tracking-[0.22em] text-aqua/80">
-                  Interactive marine science expedition
+                <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-aqua/80">
+                  A marine science expedition
                 </span>
               </span>
-              <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-mist/40">
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-mist/40">
                 Vol. 01 · 2026
               </span>
             </div>
@@ -84,7 +84,7 @@ export function HomeHero() {
 
           <div className="hidden justify-end lg:flex">
             <div className="w-full max-w-[280px] border-l border-white/10 pl-6">
-              <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-mist/40">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-mist/40">
                 Depth profile
               </p>
               <div className="mt-5 space-y-4">
@@ -100,15 +100,15 @@ export function HomeHero() {
                     <span className="data-value text-[11px] text-foam/80">
                       {tick.label} m
                     </span>
-                    <span className="font-mono text-[7px] uppercase tracking-[0.13em] text-mist/35">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.13em] text-mist/35">
                       {tick.note}
                     </span>
                   </div>
                 ))}
               </div>
               <p className="mt-6 border-t border-white/[0.08] pt-4 text-[10px] leading-relaxed text-mist/40">
-                Stylised depth model. Boundaries follow commonly used NOAA
-                pelagic zone divisions.
+                Boundaries follow commonly used NOAA pelagic zone
+                divisions.
               </p>
             </div>
           </div>
@@ -118,20 +118,17 @@ export function HomeHero() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10">
         <div className="mx-auto w-[min(100%-2rem,1380px)]">
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.09] py-5">
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[8px] uppercase tracking-[0.16em] text-mist/40">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-mist/40">
               <span className="inline-flex items-center gap-2">
                 <Waves size={11} strokeWidth={1.4} className="text-aqua/60" />
-                Scene 01 · Epipelagic
+                Sunlight zone · Epipelagic
               </span>
               <span className="hidden sm:inline">0–200 m</span>
-              <span className="inline-flex items-center gap-2 text-mist/30">
-                <MousePointer2 size={10} strokeWidth={1.4} />
-                Drag the water to look around
-              </span>
+              <PhotoCredit id="bottlenose-dolphin" className="pointer-events-auto normal-case tracking-normal" />
             </div>
             <Link
               href="#expedition"
-              className="pointer-events-auto inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-mist/45 transition-colors hover:text-foam"
+              className="pointer-events-auto inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-mist/45 transition-colors hover:text-foam"
             >
               Scroll to explore
               <ArrowDown size={11} />

@@ -79,7 +79,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
               <span className="font-display text-[22px] font-medium leading-none tracking-[0.25em] text-foam">
                 ABYSS
               </span>
-              <span className="mt-1 hidden font-mono text-[6.5px] uppercase tracking-[0.32em] text-mist/45 sm:block">
+              <span className="mt-1 hidden font-mono text-[9.5px] uppercase tracking-[0.32em] text-mist/45 sm:block">
                 Into the unknown
               </span>
             </span>
@@ -103,13 +103,13 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
 
           <div className="flex items-center gap-2">
             <div className="mr-2 hidden items-center gap-3 border-r border-white/[0.08] pr-5 xl:flex">
-              <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-mist/40">
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-mist/40">
                 Field progress
               </span>
               <span className="data-value text-[10px] text-aqua/80">
                 {summary.overallPercent}%
               </span>
-              <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-mist/35">
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-mist/35">
                 {xp} XP
               </span>
             </div>
@@ -173,7 +173,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
                       className="group flex items-center justify-between border-b border-white/[0.07] py-5"
                     >
                       <span className="flex items-baseline gap-4">
-                        <span className="font-mono text-[9px] tracking-[0.15em] text-mist/30">
+                        <span className="font-mono text-[11px] tracking-[0.15em] text-mist/30">
                           0{index + 1}
                         </span>
                         <span className="font-display text-3xl font-light text-foam/90 transition-colors group-hover:text-aqua">

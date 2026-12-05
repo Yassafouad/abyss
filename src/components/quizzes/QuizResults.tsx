@@ -59,7 +59,7 @@ export function QuizResults({
         <button
           type="button"
           onClick={onExit}
-          className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-mist/40 transition-colors hover:text-foam"
+          className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-mist/40 transition-colors hover:text-foam"
         >
           <ArrowLeft size={11} />
           All challenges
@@ -109,7 +109,7 @@ export function QuizResults({
 
           <div className="relative mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.07]">
             <div className="bg-[#061722] px-4 py-3.5">
-              <p className="font-mono text-[6.5px] uppercase tracking-[0.15em] text-mist/30">
+              <p className="font-mono text-[9.5px] uppercase tracking-[0.15em] text-mist/30">
                 Personal best
               </p>
               <p className="data-value mt-1.5 text-sm text-foam/85">
@@ -117,7 +117,7 @@ export function QuizResults({
               </p>
             </div>
             <div className="bg-[#061722] px-4 py-3.5">
-              <p className="font-mono text-[6.5px] uppercase tracking-[0.15em] text-mist/30">
+              <p className="font-mono text-[9.5px] uppercase tracking-[0.15em] text-mist/30">
                 Attempt
               </p>
               <p className="data-value mt-1.5 text-sm text-foam/85">
@@ -136,13 +136,13 @@ export function QuizResults({
             </span>
           </div>
           {xpEarned === 0 ? (
-            <p className="relative mt-2 font-mono text-[7px] leading-relaxed tracking-[0.06em] text-mist/25">
+            <p className="relative mt-2 font-mono text-[10px] leading-relaxed tracking-[0.06em] text-mist/25">
               XP is awarded only when you improve your best score, so repeated
               attempts do not inflate your rank.
             </p>
           ) : null}
           {!perfect && improvement === 0 ? (
-            <p className="relative mt-2 font-mono text-[7px] leading-relaxed tracking-[0.06em] text-mist/25">
+            <p className="relative mt-2 font-mono text-[10px] leading-relaxed tracking-[0.06em] text-mist/25">
               Your recorded best remains {bestScore} / {total}.
             </p>
           ) : null}
@@ -207,7 +207,7 @@ export function QuizResults({
             })}
           </ol>
 
-          <p className="mt-5 border-t border-white/[0.07] pt-4 font-mono text-[6.5px] leading-relaxed tracking-[0.08em] text-mist/25">
+          <p className="mt-5 border-t border-white/[0.07] pt-4 font-mono text-[9.5px] leading-relaxed tracking-[0.08em] text-mist/25">
             Explanations are concise summaries. Depth boundaries and taxonomic
             details can vary among authorities; consult the cited sources for
             primary literature.

@@ -18,7 +18,7 @@ export function ZoneLadder() {
             <p className="mt-6 max-w-md text-sm leading-relaxed text-mist/60">
               The ocean is not a single place. Light, pressure and temperature
               change with depth, and life changes with them. Choose a layer to
-              enter the 3D explorer at that depth.
+              start the dive at that depth.
             </p>
             <div className="mt-8 flex items-center gap-6">
               <div>
@@ -44,7 +44,7 @@ export function ZoneLadder() {
               return (
                 <Link
                   key={zone.id}
-                  href={`/explorer?zone=${zone.id}`}
+                  href={`/explorer#${zone.id}`}
                   className="group relative block overflow-hidden border-b border-white/10 py-7 transition-colors sm:py-8"
                 >
                   <span
@@ -60,7 +60,7 @@ export function ZoneLadder() {
                     aria-hidden="true"
                   />
                   <div className="relative grid grid-cols-[auto_1fr_auto] items-center gap-5 sm:gap-8">
-                    <span className="font-mono text-[9px] tracking-[0.18em] text-mist/30">
+                    <span className="font-mono text-[11px] tracking-[0.18em] text-mist/30">
                       0{zone.index}
                     </span>
                     <div className="grid gap-2 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8">
@@ -82,7 +82,7 @@ export function ZoneLadder() {
                           <p className="data-value text-[11px] text-foam/70">
                             {zone.range}
                           </p>
-                          <p className="mt-1 font-mono text-[7px] uppercase tracking-[0.15em] text-mist/30">
+                          <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.15em] text-mist/30">
                             {species.length} species
                           </p>
                         </div>

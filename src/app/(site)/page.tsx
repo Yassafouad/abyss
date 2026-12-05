@@ -17,9 +17,9 @@ const EXPERIENCE_PATHS = [
     href: "/explorer",
     icon: Compass,
     label: "Dive",
-    title: "The 3D explorer",
+    title: "The dive",
     description:
-      "Move through five depth zones, find 24 species and record them in your journal. Procedural visuals, real taxonomy.",
+      "Scroll from the surface to the trenches, meet 24 photographed species and record them in your journal.",
     meta: "Interactive · 5 zones",
   },
   {
@@ -70,7 +70,7 @@ export default function HomePage() {
               </p>
               <Link
                 href="/science"
-                className="group mt-7 inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.17em] text-aqua/70 transition-colors hover:text-aqua"
+                className="group mt-7 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.17em] text-aqua/70 transition-colors hover:text-aqua"
               >
                 Explore the science
                 <ArrowUpRight
@@ -113,7 +113,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/science"
-              className="group inline-flex items-center gap-2 self-start font-mono text-[9px] uppercase tracking-[0.17em] text-mist/50 transition-colors hover:text-foam"
+              className="group inline-flex items-center gap-2 self-start font-mono text-[11px] uppercase tracking-[0.17em] text-mist/50 transition-colors hover:text-foam"
             >
               All scientific references
               <ArrowUpRight
@@ -129,7 +129,7 @@ export default function HomePage() {
                 key={fact.id}
                 className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#04131b]/70 p-6 transition-colors hover:border-white/[0.16] sm:p-7"
               >
-                <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-mist/35">
+                <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-mist/35">
                   0{index + 1} · {fact.category}
                 </span>
                 <p className="mt-5 font-display text-2xl font-light leading-snug text-foam/95">
@@ -142,7 +142,7 @@ export default function HomePage() {
                   href={fact.source.url}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="mt-auto inline-flex items-center gap-1.5 pt-6 font-mono text-[7.5px] uppercase tracking-[0.14em] text-mist/35 transition-colors hover:text-aqua/80"
+                  className="mt-auto inline-flex items-center gap-1.5 pt-6 font-mono text-[10px] uppercase tracking-[0.14em] text-mist/35 transition-colors hover:text-aqua/80"
                 >
                   {fact.source.label}
                   <ArrowUpRight size={9} />
@@ -191,7 +191,7 @@ export default function HomePage() {
                       className="text-mist/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-aqua"
                     />
                   </div>
-                  <p className="mt-8 font-mono text-[8px] uppercase tracking-[0.2em] text-mist/35">
+                  <p className="mt-8 font-mono text-[10.5px] uppercase tracking-[0.2em] text-mist/35">
                     {path.label}
                   </p>
                   <h3 className="mt-2 font-display text-3xl font-light text-foam">
@@ -201,10 +201,10 @@ export default function HomePage() {
                     {path.description}
                   </p>
                   <div className="mt-7 flex items-center justify-between border-t border-white/[0.07] pt-4">
-                    <span className="font-mono text-[7.5px] uppercase tracking-[0.14em] text-mist/30">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-mist/30">
                       {path.meta}
                     </span>
-                    <span className="font-mono text-[7.5px] uppercase tracking-[0.14em] text-aqua/55">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-aqua/55">
                       Enter
                     </span>
                   </div>
@@ -242,7 +242,7 @@ export default function HomePage() {
               <div className="flex flex-col items-start gap-4 lg:items-end">
                 <Link href="/explorer" className="btn-primary group">
                   <Sparkles size={13} strokeWidth={1.4} />
-                  Enter the explorer
+                  Start the dive
                   <ArrowDown
                     size={13}
                     className="transition-transform group-hover:translate-y-0.5"
@@ -250,7 +250,7 @@ export default function HomePage() {
                 </Link>
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-mist/40 transition-colors hover:text-foam"
+                  className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-mist/40 transition-colors hover:text-foam"
                 >
                   About this project
                   <ArrowUpRight size={11} />

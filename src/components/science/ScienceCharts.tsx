@@ -56,15 +56,15 @@ function ChartFrame({
     <figure className="rounded-2xl border border-white/[0.08] bg-[#04131b]/70 p-4 sm:p-5">
       <figcaption>
         <div className="flex items-baseline justify-between gap-3">
-          <p className="font-mono text-[7px] uppercase tracking-[0.18em] text-mist/35">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-mist/35">
             {title}
           </p>
-          <p className="data-value text-[9px] text-aqua/65">{value}</p>
+          <p className="data-value text-[11px] text-aqua/65">{value}</p>
         </div>
         <div className="mt-4 h-[210px] w-full" id={id}>
           {children}
         </div>
-        <p className="mt-3 border-t border-white/[0.06] pt-3 text-[9px] leading-relaxed text-mist/30">
+        <p className="mt-3 border-t border-white/[0.06] pt-3 text-[11px] leading-relaxed text-mist/30">
           {note}
         </p>
       </figcaption>
@@ -85,7 +85,7 @@ export function ScienceCharts() {
             key={label}
             className="flex h-[310px] items-center justify-center rounded-2xl border border-white/[0.08] bg-[#04131b]/70"
           >
-            <span className="font-mono text-[7px] uppercase tracking-[0.16em] text-mist/25">
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-mist/25">
               Loading {label} model…
             </span>
           </div>

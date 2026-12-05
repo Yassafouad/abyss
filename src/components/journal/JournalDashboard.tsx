@@ -28,7 +28,7 @@ import { getExplorerLevel } from "@/lib/levels";
 import { getQuizStats, getZoneCollection } from "@/lib/progress";
 import { formatDate, formatDepth, formatNumber } from "@/lib/format";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { CreatureGlyph } from "@/components/creatures/CreatureGlyph";
+import { CreaturePhoto } from "@/components/creatures/CreaturePhoto";
 import { AchievementGallery } from "@/components/journal/AchievementGallery";
 import { ReferenceLibrary } from "@/components/journal/ReferenceLibrary";
 
@@ -41,20 +41,11 @@ function SightingRow({ creatureId }: { creatureId: string }) {
       href={`/encyclopedia/${creature.slug}`}
       className="group flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.015] p-2.5 transition-colors hover:border-aqua/25 hover:bg-white/[0.035]"
     >
-      <span
-        className="flex h-16 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/[0.05]"
-        style={{
-          background: `radial-gradient(ellipse at 50% 85%, ${creature.accent}17, transparent 70%)`,
-        }}
-      >
-        <CreatureGlyph
-          model={creature.model}
-          accent={creature.accent}
-          className="h-full w-full p-1"
-        />
+      <span className="h-16 w-20 shrink-0 overflow-hidden rounded-lg border border-white/[0.05] bg-[#030c13]">
+        <CreaturePhoto id={creature.id} sizes="80px" decorative />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-1.5 font-mono text-[6.5px] uppercase tracking-[0.13em] text-mist/30">
+        <span className="flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.13em] text-mist/30">
           <span
             className="h-1 w-1 rounded-full"
             style={{ backgroundColor: zone.accent }}
@@ -69,7 +60,7 @@ function SightingRow({ creatureId }: { creatureId: string }) {
         </span>
       </span>
       <span className="flex shrink-0 flex-col items-end gap-1">
-        <span className="data-value text-[8px] text-aqua/55">
+        <span className="data-value text-[10.5px] text-aqua/55">
           +{creature.discoveryPoints}
         </span>
         <ArrowUpRight
@@ -161,14 +152,14 @@ export function JournalDashboard() {
           <div className="glass-soft w-full rounded-2xl p-5 lg:w-[300px]">
             <div className="flex items-center justify-between gap-3">
               <p className="micro-label">Expedition rank</p>
-              <span className="data-value text-[8px] text-mist/35">
+              <span className="data-value text-[10.5px] text-mist/35">
                 LVL {level.level}
               </span>
             </div>
             <p className="mt-3 font-display text-3xl font-light text-foam">
               {level.title}
             </p>
-            <p className="mt-1 font-mono text-[7px] uppercase tracking-[0.14em] text-mist/35">
+            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-mist/35">
               {xp} XP earned
             </p>
             <div className="mt-4 h-px overflow-hidden bg-white/[0.09]">
@@ -177,7 +168,7 @@ export function JournalDashboard() {
                 style={{ width: `${level.progress * 100}%` }}
               />
             </div>
-            <p className="mt-2 font-mono text-[6.5px] uppercase tracking-[0.12em] text-mist/25">
+            <p className="mt-2 font-mono text-[9.5px] uppercase tracking-[0.12em] text-mist/25">
               {level.nextLevelXp
                 ? `${level.xpToNext} XP to next rank`
                 : "Maximum expedition rank"}
@@ -185,7 +176,7 @@ export function JournalDashboard() {
           </div>
         }
       >
-        <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[7.5px] uppercase tracking-[0.15em] text-mist/35">
+        <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.15em] text-mist/35">
           <span>{summary.overallPercent}% overall</span>
           <span>{summary.discoveredCount} species recorded</span>
           <span>{summary.achievementsUnlocked} achievements earned</span>
@@ -292,7 +283,7 @@ export function JournalDashboard() {
                   className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <p className="font-mono text-[6.5px] uppercase tracking-[0.14em] text-mist/30">
+                    <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-mist/30">
                       {stat.label}
                     </p>
                     <Icon size={11} className="text-mist/20" />
@@ -301,11 +292,11 @@ export function JournalDashboard() {
                     <span className="data-value text-2xl text-foam">
                       {stat.value}
                     </span>
-                    <span className="font-mono text-[8px] text-mist/30">
+                    <span className="font-mono text-[10.5px] text-mist/30">
                       {stat.suffix}
                     </span>
                   </p>
-                  <p className="mt-1.5 text-[9px] leading-relaxed text-mist/30">
+                  <p className="mt-1.5 text-[11px] leading-relaxed text-mist/30">
                     {stat.detail}
                   </p>
                 </article>
@@ -329,8 +320,8 @@ export function JournalDashboard() {
               </h2>
             </div>
             <p className="max-w-md text-[11px] leading-relaxed text-mist/40">
-              Zone visits are recorded when you begin a dive or cross a boundary
-              in the 3D explorer. Species counts show records whose primary zone
+              Zone visits are recorded when you scroll past a boundary on the
+              dive. Species counts show records whose primary zone
               is listed here.
             </p>
           </div>
@@ -349,16 +340,16 @@ export function JournalDashboard() {
                     style={{ backgroundColor: `${zone.accent}66` }}
                   />
                   <div className="flex items-start justify-between gap-2">
-                    <p className="font-mono text-[6.5px] uppercase tracking-[0.14em] text-mist/30">
+                    <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-mist/30">
                       0{zone.index}
                     </p>
                     {visited ? (
-                      <span className="inline-flex items-center gap-1 font-mono text-[6px] uppercase tracking-[0.12em] text-aqua/55">
+                      <span className="inline-flex items-center gap-1 font-mono text-[9.5px] uppercase tracking-[0.12em] text-aqua/55">
                         <Check size={8} />
                         Visited
                       </span>
                     ) : (
-                      <span className="font-mono text-[6px] uppercase tracking-[0.12em] text-mist/20">
+                      <span className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-mist/20">
                         Unvisited
                       </span>
                     )}
@@ -366,17 +357,17 @@ export function JournalDashboard() {
                   <h3 className="mt-3 font-display text-2xl font-light text-foam/90">
                     {zone.name.replace(" Zone", "")}
                   </h3>
-                  <p className="mt-1 font-mono text-[7px] text-mist/30">
+                  <p className="mt-1 font-mono text-[10px] text-mist/30">
                     {zone.range}
                   </p>
                   <div className="mt-5 flex items-end justify-between gap-2">
                     <p className="data-value text-lg text-foam/80">
                       {collection.count}
-                      <span className="ml-1 text-[8px] text-mist/30">
+                      <span className="ml-1 text-[10.5px] text-mist/30">
                         / {collection.total}
                       </span>
                     </p>
-                    <span className="data-value text-[8px] text-mist/30">
+                    <span className="data-value text-[10.5px] text-mist/30">
                       {collection.percent}%
                     </span>
                   </div>
@@ -390,8 +381,8 @@ export function JournalDashboard() {
                     />
                   </div>
                   <Link
-                    href={`/explorer?zone=${zone.id}`}
-                    className="mt-4 inline-flex items-center gap-1.5 font-mono text-[6.5px] uppercase tracking-[0.12em] text-mist/30 transition-colors hover:text-aqua"
+                    href={`/explorer#${zone.id}`}
+                    className="mt-4 inline-flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-mist/30 transition-colors hover:text-aqua"
                   >
                     Explore zone
                     <ArrowDown size={9} />
@@ -418,7 +409,7 @@ export function JournalDashboard() {
             </div>
             <Link
               href="/encyclopedia"
-              className="group inline-flex items-center gap-2 self-start font-mono text-[7.5px] uppercase tracking-[0.14em] text-mist/40 transition-colors hover:text-foam"
+              className="group inline-flex items-center gap-2 self-start font-mono text-[10px] uppercase tracking-[0.14em] text-mist/40 transition-colors hover:text-foam"
             >
               Open full field guide
               <ArrowUpRight
@@ -443,12 +434,12 @@ export function JournalDashboard() {
                 No sightings recorded yet.
               </p>
               <p className="mt-2 max-w-sm text-[11px] leading-relaxed text-mist/40">
-                Select marine life in the explorer, or use the record button on a
+                Use the record button on a species on the dive or on its
                 field-guide entry, to begin your collection.
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-3">
                 <Link href="/explorer" className="btn-primary !py-2.5">
-                  Open explorer
+                  Start the dive
                   <ArrowDown size={12} />
                 </Link>
                 <Link href="/encyclopedia" className="btn-quiet">
@@ -475,7 +466,7 @@ export function JournalDashboard() {
             </div>
             <Link
               href="/quizzes"
-              className="group inline-flex items-center gap-2 self-start font-mono text-[7.5px] uppercase tracking-[0.14em] text-mist/40 transition-colors hover:text-foam"
+              className="group inline-flex items-center gap-2 self-start font-mono text-[10px] uppercase tracking-[0.14em] text-mist/40 transition-colors hover:text-foam"
             >
               Take a challenge
               <ArrowUpRight
@@ -495,10 +486,10 @@ export function JournalDashboard() {
                   className="flex flex-col rounded-2xl border border-white/[0.08] bg-white/[0.015] p-4"
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-[6.5px] uppercase tracking-[0.14em] text-mist/30">
+                    <span className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-mist/30">
                       {quiz.level}
                     </span>
-                    <span className="data-value text-[8px] text-mist/30">
+                    <span className="data-value text-[10.5px] text-mist/30">
                       {stats.completed ? `${stats.attempts} attempted` : "—"}
                     </span>
                   </div>
@@ -509,7 +500,7 @@ export function JournalDashboard() {
                     {quiz.subtitle}
                   </p>
                   <div className="mt-5 flex items-baseline justify-between gap-3">
-                    <span className="font-mono text-[6.5px] uppercase tracking-[0.13em] text-mist/25">
+                    <span className="font-mono text-[9.5px] uppercase tracking-[0.13em] text-mist/25">
                       Personal best
                     </span>
                     <span className="data-value text-sm text-foam/75">
@@ -526,11 +517,11 @@ export function JournalDashboard() {
                     />
                   </div>
                   {stats.completed && quizResult ? (
-                    <p className="mt-2 font-mono text-[6px] uppercase tracking-[0.11em] text-mist/20">
+                    <p className="mt-2 font-mono text-[9.5px] uppercase tracking-[0.11em] text-mist/20">
                       Last completed {formatDate(quizResult.lastCompletedAt)}
                     </p>
                   ) : (
-                    <p className="mt-2 font-mono text-[6px] uppercase tracking-[0.11em] text-mist/20">
+                    <p className="mt-2 font-mono text-[9.5px] uppercase tracking-[0.11em] text-mist/20">
                       Five questions · explanations included
                     </p>
                   )}
@@ -551,7 +542,7 @@ export function JournalDashboard() {
         <section className="border-t border-white/[0.08] pt-8">
           <div className="flex flex-col justify-between gap-5 rounded-2xl border border-white/[0.08] bg-white/[0.015] p-5 sm:flex-row sm:items-center">
             <div>
-              <p className="font-mono text-[7px] uppercase tracking-[0.16em] text-mist/35">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-mist/35">
                 Local data
               </p>
               <p className="mt-2 max-w-lg text-[11px] leading-relaxed text-mist/40">
@@ -602,7 +593,7 @@ export function JournalDashboard() {
                 <button
                   type="button"
                   onClick={resetAll}
-                  className="rounded-full border border-rose-300/40 bg-rose-400/10 px-4 py-2.5 font-mono text-[7px] uppercase tracking-[0.14em] text-rose-50/80 transition-colors hover:bg-rose-400/15"
+                  className="rounded-full border border-rose-300/40 bg-rose-400/10 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-rose-50/80 transition-colors hover:bg-rose-400/15"
                 >
                   Reset everything
                 </button>
@@ -610,10 +601,9 @@ export function JournalDashboard() {
             </div>
           ) : null}
 
-          <p className="mt-6 max-w-3xl font-mono text-[6.5px] leading-relaxed tracking-[0.08em] text-mist/20">
-            Environmental readings in the explorer are mathematical models, not
-            live measurements. Procedural illustrations are interpretive, not
-            photographs. Progress is not linked to an account and is not
+          <p className="mt-6 max-w-3xl font-mono text-[9.5px] leading-relaxed tracking-[0.08em] text-mist/20">
+            Environmental readings are mathematical models, not live
+            measurements. Photos are credited on each field entry. Progress is not linked to an account and is not
             transmitted to a server.
           </p>
         </section>

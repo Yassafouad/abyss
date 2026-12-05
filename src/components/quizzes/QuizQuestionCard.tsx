@@ -17,7 +17,7 @@ import {
   isAnswerComplete,
   isAnswerCorrect,
 } from "@/lib/quiz";
-import { CreatureGlyph } from "@/components/creatures/CreatureGlyph";
+import { CreaturePhoto } from "@/components/creatures/CreaturePhoto";
 import { cn } from "@/lib/format";
 
 const TYPE_LABEL: Record<QuizQuestion["type"], string> = {
@@ -94,7 +94,7 @@ function ChoiceButton({
       {shortcut ? (
         <span
           className={cn(
-            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-[8px] uppercase",
+            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-[10.5px] uppercase",
             selected || correctOption
               ? "border-aqua/35 bg-aqua/10 text-aqua"
               : "border-white/10 text-mist/35",
@@ -181,14 +181,14 @@ export function QuizQuestionCard({
       <div className="border-b border-white/[0.07] px-5 py-4 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-aqua/25 bg-aqua/[0.06] font-mono text-[8px] text-aqua/80">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-aqua/25 bg-aqua/[0.06] font-mono text-[10.5px] text-aqua/80">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span className="font-mono text-[7px] uppercase tracking-[0.17em] text-mist/35">
+            <span className="font-mono text-[10px] uppercase tracking-[0.17em] text-mist/35">
               {TYPE_LABEL[question.type]} · {question.difficulty}
             </span>
           </div>
-          <span className="font-mono text-[7px] uppercase tracking-[0.15em] text-mist/30">
+          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-mist/30">
             {index + 1} / {total}
           </span>
         </div>
@@ -307,16 +307,9 @@ export function QuizQuestionCard({
                     )}
                   >
                     <span
-                      className="flex h-28 items-center justify-center border-b border-white/[0.06]"
-                      style={{
-                        background: `radial-gradient(ellipse at 50% 85%, ${creature.accent}18, transparent 70%)`,
-                      }}
+                      className="block h-28 overflow-hidden border-b border-white/[0.06] bg-[#030c13]"
                     >
-                      <CreatureGlyph
-                        model={creature.model}
-                        accent={creature.accent}
-                        className="h-full w-full max-w-[190px] p-2"
-                      />
+                      <CreaturePhoto id={creature.id} sizes="(min-width: 768px) 25vw, 50vw" decorative />
                     </span>
                     <span className="flex items-center justify-between gap-2 p-3">
                       <span>
@@ -401,7 +394,7 @@ export function QuizQuestionCard({
                         ))}
                       </select>
                       {revealed && !rowCorrect ? (
-                        <span className="hidden font-mono text-[7px] uppercase tracking-[0.12em] text-aqua/60 md:inline">
+                        <span className="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-aqua/60 md:inline">
                           {ZONE_BY_ID[pair.zoneId].name}
                         </span>
                       ) : null}
@@ -432,7 +425,7 @@ export function QuizQuestionCard({
               )}
               <p
                 className={cn(
-                  "font-mono text-[7.5px] uppercase tracking-[0.17em]",
+                  "font-mono text-[10px] uppercase tracking-[0.17em]",
                   correct ? "text-aqua/80" : "text-amber-100/70",
                 )}
               >
@@ -441,7 +434,7 @@ export function QuizQuestionCard({
             </div>
             {!correct ? (
               <p className="mt-3 text-[11px] leading-relaxed text-mist/60">
-                <span className="font-mono text-[7px] uppercase tracking-[0.14em] text-mist/35">
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-mist/35">
                   Correct answer
                 </span>
                 <span className="mt-1 block text-foam/80">
@@ -456,7 +449,7 @@ export function QuizQuestionCard({
         ) : null}
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.07] pt-5">
-          <p className="font-mono text-[7px] uppercase tracking-[0.14em] text-mist/25">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-mist/25">
             {question.type === "match"
               ? "Assign every animal before checking"
               : "Choose one answer"}

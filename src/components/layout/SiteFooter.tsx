@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 const EXPLORE_LINKS = [
-  { href: "/explorer", label: "Ocean Explorer" },
+  { href: "/explorer", label: "The Dive" },
   { href: "/encyclopedia", label: "Marine Life A–Z" },
   { href: "/science", label: "Ocean Science" },
   { href: "/quizzes", label: "Knowledge Challenges" },
@@ -37,7 +37,7 @@ export function SiteFooter() {
             </p>
             <Link
               href="/about"
-              className="mt-5 inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-aqua/70 transition-colors hover:text-aqua"
+              className="mt-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-aqua/70 transition-colors hover:text-aqua"
             >
               Read the mission
               <ArrowUpRight size={12} />
@@ -88,7 +88,7 @@ export function SiteFooter() {
             </p>
             <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/[0.08] px-3 py-1.5">
               <span className="h-1 w-1 rounded-full bg-aqua/70" />
-              <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-mist/45">
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.15em] text-mist/45">
                 Educational experience
               </span>
             </div>
@@ -96,13 +96,12 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col gap-4 border-t border-white/[0.07] pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-mist/30">
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-mist/30">
             © 2026 ABYSS · Into the Unknown
           </p>
-          <p className="max-w-xl font-mono text-[8px] leading-relaxed tracking-[0.08em] text-mist/30">
-            Procedural visualisations are stylised interpretations, not
-            photographs. Environmental readings are modelled for atmosphere and
-            learning.
+          <p className="max-w-xl font-mono text-[10.5px] leading-relaxed tracking-[0.08em] text-mist/30">
+            Photos by NOAA and contributors on Wikimedia Commons, credited on
+            each field entry. Environmental readings are modelled for learning.
           </p>
         </div>
       </div>

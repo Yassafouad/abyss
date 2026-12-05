@@ -114,13 +114,13 @@ export function AchievementGallery({
                 <div className="flex flex-col items-end gap-1.5">
                   <span
                     className={cn(
-                      "rounded-full border px-2 py-0.5 font-mono text-[6px] uppercase tracking-[0.14em]",
+                      "rounded-full border px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.14em]",
                       isUnlocked ? tier.className : "border-white/[0.07] text-mist/20",
                     )}
                   >
                     {tier.label}
                   </span>
-                  <span className="font-mono text-[6.5px] uppercase tracking-[0.12em] text-mist/25">
+                  <span className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-mist/25">
                     +{achievement.xp} XP
                   </span>
                 </div>
@@ -140,16 +140,16 @@ export function AchievementGallery({
 
               <div className="relative mt-4">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-[6.5px] uppercase tracking-[0.13em] text-mist/30">
+                  <span className="font-mono text-[9.5px] uppercase tracking-[0.13em] text-mist/30">
                     {isUnlocked ? "Unlocked" : `${current} / ${target}`}
                   </span>
                   {isUnlocked ? (
-                    <span className="inline-flex items-center gap-1 font-mono text-[6.5px] uppercase tracking-[0.13em] text-aqua/60">
+                    <span className="inline-flex items-center gap-1 font-mono text-[9.5px] uppercase tracking-[0.13em] text-aqua/60">
                       <Award size={8} />
                       Earned
                     </span>
                   ) : (
-                    <span className="data-value text-[8px] text-mist/30">
+                    <span className="data-value text-[10.5px] text-mist/30">
                       {Math.round(fraction * 100)}%
                     </span>
                   )}

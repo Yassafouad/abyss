@@ -19,7 +19,7 @@ import {
   getRelatedCreatures,
 } from "@/data/creatures";
 import { OCEAN_ZONES, ZONE_BY_ID } from "@/data/oceanZones";
-import { CreatureGlyph } from "@/components/creatures/CreatureGlyph";
+import { CreaturePhoto, PhotoCredit } from "@/components/creatures/CreaturePhoto";
 import { CreatureCard, ConservationBadge } from "@/components/creatures/CreatureCard";
 import { RecordSightingButton } from "@/components/creatures/RecordSightingButton";
 import { formatNumber } from "@/lib/format";
@@ -79,7 +79,7 @@ export default async function CreaturePage({
           aria-hidden="true"
         />
         <div className="relative mx-auto w-[min(100%-2rem,1380px)] pb-10 pt-28 sm:pb-14 sm:pt-36">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-mono text-[7.5px] uppercase tracking-[0.15em] text-mist/35">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.15em] text-mist/35">
             <Link href="/" className="transition-colors hover:text-foam">
               ABYSS
             </Link>
@@ -95,7 +95,7 @@ export default async function CreaturePage({
             <div>
               <div className="flex flex-wrap items-center gap-2.5">
                 <span
-                  className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[7.5px] uppercase tracking-[0.15em]"
+                  className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.15em]"
                   style={{
                     borderColor: `${zone.accent}44`,
                     backgroundColor: `${zone.accent}0d`,
@@ -124,34 +124,23 @@ export default async function CreaturePage({
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <RecordSightingButton creatureId={creature.id} />
                 <Link
-                  href={`/explorer?zone=${creature.zoneId}`}
+                  href={`/explorer#${creature.zoneId}`}
                   className="btn-quiet !px-5 !py-3"
                 >
-                  View in the 3D explorer
+                  See it on the dive
                   <ArrowUpRight size={12} />
                 </Link>
               </div>
             </div>
 
-            <div
-              className="relative flex h-[300px] items-center justify-center overflow-hidden rounded-2xl border border-white/[0.09] sm:h-[340px]"
-              style={{
-                background: `radial-gradient(ellipse at 50% 88%, ${creature.accent}20, transparent 62%), linear-gradient(160deg, #071d27, #030c13 75%)`,
-              }}
-            >
-              <CreatureGlyph
-                model={creature.model}
-                accent={creature.accent}
-                className="h-full w-full max-w-[430px] px-6"
-                label={`Stylised illustration of ${creature.commonName}`}
-              />
-              <span className="absolute left-4 top-4 font-mono text-[6.5px] uppercase tracking-[0.15em] text-mist/30">
-                Procedural illustration · not a photograph
-              </span>
-              <span className="absolute bottom-4 right-4 font-mono text-[6.5px] uppercase tracking-[0.15em] text-mist/25">
-                Model · {creature.model}
-              </span>
-            </div>
+            <figure>
+              <div className="relative h-[300px] overflow-hidden rounded-2xl border border-white/[0.09] bg-[#030c13] sm:h-[380px]">
+                <CreaturePhoto id={creature.id} sizes="(min-width: 1024px) 45vw, 100vw" priority />
+              </div>
+              <figcaption className="mt-3">
+                <PhotoCredit id={creature.id} />
+              </figcaption>
+            </figure>
           </div>
         </div>
       </header>
@@ -170,7 +159,7 @@ export default async function CreaturePage({
               <ol className="mt-7 space-y-5">
                 {creature.facts.map((fact, factIndex) => (
                   <li key={fact} className="flex gap-4 border-b border-white/[0.07] pb-5 last:border-0">
-                    <span className="mt-1 font-mono text-[8px] tracking-[0.1em] text-mist/25">
+                    <span className="mt-1 font-mono text-[10.5px] tracking-[0.1em] text-mist/25">
                       0{factIndex + 1}
                     </span>
                     <p className="max-w-2xl text-sm leading-relaxed text-mist/65">{fact}</p>
@@ -194,7 +183,7 @@ export default async function CreaturePage({
                 {overlappingZones.map((item) => (
                   <span
                     key={item.id}
-                    className="rounded-full border px-3 py-1.5 font-mono text-[7px] uppercase tracking-[0.13em]"
+                    className="rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.13em]"
                     style={{
                       borderColor: `${item.accent}33`,
                       color: `${item.accent}cc`,
@@ -235,13 +224,13 @@ export default async function CreaturePage({
                             : "rgba(255,255,255,0.015)",
                         }}
                       >
-                        <p className="font-mono text-[6px] uppercase tracking-[0.1em] text-mist/30">
+                        <p className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-mist/30">
                           0{item.index}
                         </p>
                         <p className="mt-2 font-display text-[13px] leading-tight text-foam/70">
                           {item.name.replace(" Zone", "")}
                         </p>
-                        <p className="mt-1 font-mono text-[6px] tracking-[0.03em] text-mist/25">
+                        <p className="mt-1 font-mono text-[9.5px] tracking-[0.03em] text-mist/25">
                           {item.range}
                         </p>
                         {active ? (
@@ -255,7 +244,7 @@ export default async function CreaturePage({
                   })}
                 </div>
               </div>
-              <p className="mt-2 font-mono text-[6.5px] leading-relaxed tracking-[0.06em] text-mist/25">
+              <p className="mt-2 font-mono text-[9.5px] leading-relaxed tracking-[0.06em] text-mist/25">
                 Schematic: zones are shown at equal visual width, not to scale.
                 Highlighted zones overlap the recorded depth range.
                 {creature.depthRange.note ? ` ${creature.depthRange.note}` : ""}
@@ -283,7 +272,7 @@ export default async function CreaturePage({
                   return (
                     <div key={item.label} className="bg-[#04131b] p-4">
                       <Icon size={13} strokeWidth={1.4} className="text-mist/35" />
-                      <p className="mt-3 font-mono text-[6px] uppercase tracking-[0.13em] text-mist/30">
+                      <p className="mt-3 font-mono text-[9.5px] uppercase tracking-[0.13em] text-mist/30">
                         {item.label}
                       </p>
                       <p className="data-value mt-1 text-[12px] text-foam/75">{item.value}</p>
@@ -291,7 +280,7 @@ export default async function CreaturePage({
                   );
                 })}
               </div>
-              <p className="mt-2 text-right font-mono text-[6px] uppercase tracking-[0.13em] text-mist/20">
+              <p className="mt-2 text-right font-mono text-[9.5px] uppercase tracking-[0.13em] text-mist/20">
                 Pressure and temperature are calculated models, not live readings
               </p>
             </section>
@@ -314,7 +303,7 @@ export default async function CreaturePage({
                   ["Zone", `${zone.name} · ${zone.range}`],
                 ].map(([label, value]) => (
                   <div key={label} className="bg-[#04131b] px-4 py-3.5">
-                    <dt className="font-mono text-[6px] uppercase tracking-[0.14em] text-mist/30">
+                    <dt className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-mist/30">
                       {label}
                     </dt>
                     <dd className="mt-1 text-[11px] text-foam/70">{value}</dd>
@@ -356,7 +345,7 @@ export default async function CreaturePage({
             <div className="glass-soft rounded-2xl p-5">
               <div className="flex items-center justify-between">
                 <p className="micro-label">Field record</p>
-                <span className="font-mono text-[7px] uppercase tracking-[0.13em] text-mist/30">
+                <span className="font-mono text-[10px] uppercase tracking-[0.13em] text-mist/30">
                   +{creature.discoveryPoints} XP
                 </span>
               </div>
@@ -373,7 +362,7 @@ export default async function CreaturePage({
                     <div key={item.label} className="flex gap-3">
                       <Icon size={13} strokeWidth={1.4} className="mt-0.5 shrink-0 text-mist/30" />
                       <div>
-                        <dt className="font-mono text-[6px] uppercase tracking-[0.14em] text-mist/30">
+                        <dt className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-mist/30">
                           {item.label}
                         </dt>
                         <dd className="mt-0.5 text-[10.5px] leading-relaxed text-foam/70">
@@ -385,7 +374,7 @@ export default async function CreaturePage({
                 })}
               </dl>
               {creature.conservation.note ? (
-                <p className="mt-5 border-t border-white/[0.07] pt-4 text-[9px] leading-relaxed text-mist/35">
+                <p className="mt-5 border-t border-white/[0.07] pt-4 text-[11px] leading-relaxed text-mist/35">
                   {creature.conservation.note}
                 </p>
               ) : null}
@@ -395,16 +384,17 @@ export default async function CreaturePage({
             </div>
 
             <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
-              <p className="micro-label">A note on the visuals</p>
+              <p className="micro-label">A note on the photos</p>
               <p className="mt-3 text-[10px] leading-relaxed text-mist/40">
-                The 3D animals and illustrations are stylised procedural
-                reconstructions based on published descriptions. They are not
-                photographs or scientific specimens. Depth, pressure and
-                temperature values are models.
+                Photographs come from NOAA and other contributors on Wikimedia
+                Commons under free licences. Where no photo of the exact
+                species is freely available, a close relative is shown and the
+                caption says so. Depth, pressure and temperature values are
+                models.
               </p>
               <Link
                 href="/about"
-                className="mt-4 inline-flex items-center gap-1.5 font-mono text-[7px] uppercase tracking-[0.14em] text-aqua/55 transition-colors hover:text-aqua"
+                className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-aqua/55 transition-colors hover:text-aqua"
               >
                 Scientific integrity
                 <ArrowUpRight size={9} />
@@ -424,7 +414,7 @@ export default async function CreaturePage({
               </div>
               <Link
                 href="/encyclopedia"
-                className="inline-flex items-center gap-1.5 font-mono text-[7.5px] uppercase tracking-[0.14em] text-mist/35 transition-colors hover:text-foam"
+                className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-mist/35 transition-colors hover:text-foam"
               >
                 All entries
                 <ArrowUpRight size={10} />
@@ -447,7 +437,7 @@ export default async function CreaturePage({
               href={`/encyclopedia/${previous.slug}`}
               className="group rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 transition-colors hover:border-white/20"
             >
-              <span className="inline-flex items-center gap-1.5 font-mono text-[6.5px] uppercase tracking-[0.14em] text-mist/30">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-mist/30">
                 <ArrowLeft size={9} />
                 Previous entry
               </span>
@@ -463,7 +453,7 @@ export default async function CreaturePage({
               href={`/encyclopedia/${next.slug}`}
               className="group rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 text-right transition-colors hover:border-white/20"
             >
-              <span className="inline-flex items-center gap-1.5 font-mono text-[6.5px] uppercase tracking-[0.14em] text-mist/30">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-mist/30">
                 Next entry
                 <ArrowRight size={9} />
               </span>

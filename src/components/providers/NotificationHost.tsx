@@ -55,7 +55,7 @@ function Toast({
           <Icon size={14} strokeWidth={1.5} />
         </div>
         <div className="min-w-0">
-          <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-mist/55">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-mist/55">
             {notification.kind === "achievement" ? "New achievement" : notification.kind === "discovery" ? "Species recorded" : "Field note"}
           </p>
           <p className="mt-1 font-display text-xl leading-tight text-foam">

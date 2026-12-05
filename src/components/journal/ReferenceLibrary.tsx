@@ -39,7 +39,7 @@ export function ReferenceLibrary() {
           </h2>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-mono text-[7.5px] uppercase tracking-[0.14em] text-mist/35">
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-mist/35">
             {collectedFactIds.length} / {SCIENTIFIC_FACTS.length} collected
           </span>
           <div className="flex gap-1.5">
@@ -50,7 +50,7 @@ export function ReferenceLibrary() {
                 onClick={() => setFilter(item.value)}
                 aria-pressed={filter === item.value}
                 className={cn(
-                  "rounded-full border px-2.5 py-1.5 font-mono text-[6.5px] uppercase tracking-[0.12em] transition-colors",
+                  "rounded-full border px-2.5 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] transition-colors",
                   filter === item.value
                     ? "border-aqua/35 bg-aqua/[0.07] text-aqua"
                     : "border-white/[0.08] text-mist/35 hover:text-foam",
@@ -84,11 +84,11 @@ export function ReferenceLibrary() {
                 )}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-[6.5px] uppercase tracking-[0.17em] text-mist/30">
+                  <span className="font-mono text-[9.5px] uppercase tracking-[0.17em] text-mist/30">
                     {fact.category}
                   </span>
                   {isCollected ? (
-                    <span className="inline-flex items-center gap-1 font-mono text-[6.5px] uppercase tracking-[0.13em] text-aqua/65">
+                    <span className="inline-flex items-center gap-1 font-mono text-[9.5px] uppercase tracking-[0.13em] text-aqua/65">
                       <Check size={9} />
                       Collected
                     </span>
@@ -107,7 +107,7 @@ export function ReferenceLibrary() {
                     href={fact.source.url}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex items-center gap-1.5 font-mono text-[6.5px] uppercase tracking-[0.12em] text-mist/30 transition-colors hover:text-aqua/80"
+                    className="inline-flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-mist/30 transition-colors hover:text-aqua/80"
                   >
                     {fact.source.label}
                     <ArrowUpRight size={9} />
@@ -117,7 +117,7 @@ export function ReferenceLibrary() {
                     onClick={() => collectFact(fact.id)}
                     disabled={isCollected}
                     className={cn(
-                      "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[6.5px] uppercase tracking-[0.12em] transition-colors",
+                      "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] transition-colors",
                       isCollected
                         ? "border-aqua/20 bg-aqua/[0.04] text-aqua/55"
                         : "border-white/10 text-mist/45 hover:border-aqua/30 hover:text-aqua",

@@ -26,7 +26,7 @@ export function FeaturedSpecies() {
           </div>
           <Link
             href="/encyclopedia"
-            className="group inline-flex items-center gap-2 self-start font-mono text-[9px] uppercase tracking-[0.17em] text-mist/50 transition-colors hover:text-foam sm:self-auto"
+            className="group inline-flex items-center gap-2 self-start font-mono text-[11px] uppercase tracking-[0.17em] text-mist/50 transition-colors hover:text-foam sm:self-auto"
           >
             All 24 field entries
             <ArrowUpRight

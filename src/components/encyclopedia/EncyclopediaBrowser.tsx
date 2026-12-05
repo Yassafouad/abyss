@@ -91,7 +91,7 @@ export function EncyclopediaBrowser() {
               <span className="data-value text-4xl text-foam">
                 {discoveredIds.length}
               </span>
-              <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-mist/35">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-mist/35">
                 / {CREATURES.length} recorded
               </span>
             </p>
@@ -102,16 +102,16 @@ export function EncyclopediaBrowser() {
               />
             </div>
             <p className="mt-3 text-[10px] leading-relaxed text-mist/40">
-              Record species by clicking them in the 3D explorer or selecting them
-              from the nearby-life list.
+              Record species from their field entry or while you scroll through
+              the dive.
             </p>
           </div>
         }
       >
-        <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[7.5px] uppercase tracking-[0.15em] text-mist/35">
+        <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.15em] text-mist/35">
           <span>Taxonomy · WoRMS / FishBase</span>
           <span>Conservation · IUCN Red List</span>
-          <span>Illustrations · procedural</span>
+          <span>Photos · NOAA &amp; Wikimedia Commons</span>
         </div>
       </PageHeader>
 
@@ -151,7 +151,7 @@ export function EncyclopediaBrowser() {
                   <select
                     value={statusFilter}
                     onChange={(event) => setStatusFilter(event.target.value as StatusFilter)}
-                    className="h-11 appearance-none rounded-full border border-white/10 bg-[#061822] pl-4 pr-8 text-[9px] font-mono uppercase tracking-[0.1em] text-mist/60 outline-none transition-colors focus:border-aqua/40"
+                    className="h-11 appearance-none rounded-full border border-white/10 bg-[#061822] pl-4 pr-8 text-[11px] font-mono uppercase tracking-[0.1em] text-mist/60 outline-none transition-colors focus:border-aqua/40"
                   >
                     {STATUS_FILTERS.map((status) => (
                       <option key={status} value={status}>
@@ -169,7 +169,7 @@ export function EncyclopediaBrowser() {
                   <select
                     value={sort}
                     onChange={(event) => setSort(event.target.value as SortMode)}
-                    className="h-11 appearance-none rounded-full border border-white/10 bg-[#061822] pl-4 pr-8 text-[9px] font-mono uppercase tracking-[0.1em] text-mist/60 outline-none transition-colors focus:border-aqua/40"
+                    className="h-11 appearance-none rounded-full border border-white/10 bg-[#061822] pl-4 pr-8 text-[11px] font-mono uppercase tracking-[0.1em] text-mist/60 outline-none transition-colors focus:border-aqua/40"
                   >
                     {SORT_OPTIONS.map((option) => (
                       <option key={option.value} value={option.value}>
@@ -187,7 +187,7 @@ export function EncyclopediaBrowser() {
                   onClick={() => setOnlyRecorded((current) => !current)}
                   aria-pressed={onlyRecorded}
                   className={cn(
-                    "inline-flex h-11 items-center gap-2 rounded-full border px-4 font-mono text-[8px] uppercase tracking-[0.12em] transition-colors",
+                    "inline-flex h-11 items-center gap-2 rounded-full border px-4 font-mono text-[10.5px] uppercase tracking-[0.12em] transition-colors",
                     onlyRecorded
                       ? "border-aqua/40 bg-aqua/10 text-aqua"
                       : "border-white/10 bg-white/[0.02] text-mist/45 hover:text-foam",
@@ -204,7 +204,7 @@ export function EncyclopediaBrowser() {
                 type="button"
                 onClick={() => setZoneFilter("all")}
                 className={cn(
-                  "shrink-0 rounded-full border px-3.5 py-1.5 font-mono text-[7.5px] uppercase tracking-[0.13em] transition-colors",
+                  "shrink-0 rounded-full border px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.13em] transition-colors",
                   zoneFilter === "all"
                     ? "border-white/25 bg-white/[0.08] text-foam"
                     : "border-white/[0.07] text-mist/40 hover:text-foam",
@@ -218,7 +218,7 @@ export function EncyclopediaBrowser() {
                   type="button"
                   onClick={() => setZoneFilter(zone.id)}
                   className={cn(
-                    "shrink-0 rounded-full border px-3.5 py-1.5 font-mono text-[7.5px] uppercase tracking-[0.13em] transition-colors",
+                    "shrink-0 rounded-full border px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.13em] transition-colors",
                     zoneFilter === zone.id
                       ? "text-foam"
                       : "border-white/[0.07] text-mist/40 hover:text-foam",
@@ -240,7 +240,7 @@ export function EncyclopediaBrowser() {
         </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-mist/35" aria-live="polite">
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-mist/35" aria-live="polite">
             {filtered.length} {filtered.length === 1 ? "entry" : "entries"}
             {zoneFilter !== "all" ? ` · ${ZONE_BY_ID[zoneFilter as ZoneId].name}` : ""}
             {deferredQuery ? ` · “${query.trim()}”` : ""}
@@ -249,13 +249,13 @@ export function EncyclopediaBrowser() {
             <button
               type="button"
               onClick={reset}
-              className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.14em] text-mist/40 transition-colors hover:text-foam"
+              className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-mist/40 transition-colors hover:text-foam"
             >
               <X size={10} />
               Clear filters
             </button>
           ) : (
-            <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-mist/25">
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-mist/25">
               Grid view · {SORT_OPTIONS.find((option) => option.value === sort)?.label}
             </p>
           )}
@@ -290,17 +290,17 @@ export function EncyclopediaBrowser() {
         )}
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6">
-          <p className="max-w-2xl font-mono text-[7px] leading-relaxed tracking-[0.08em] text-mist/25">
+          <p className="max-w-2xl font-mono text-[10px] leading-relaxed tracking-[0.08em] text-mist/25">
             Scientific names follow accepted taxonomic databases where possible.
             Conservation statuses refer to global IUCN Red List assessments and
-            may differ regionally. Procedural illustrations are interpretive, not
-            photographs.
+            may differ regionally. Photos are credited on each field entry; where
+            the exact species is not available, a close relative is shown.
           </p>
           <a
             href="https://www.iucnredlist.org/"
             target="_blank"
             rel="noreferrer noopener"
-            className="font-mono text-[7.5px] uppercase tracking-[0.14em] text-mist/35 transition-colors hover:text-aqua"
+            className="font-mono text-[10px] uppercase tracking-[0.14em] text-mist/35 transition-colors hover:text-aqua"
           >
             IUCN Red List ↗
           </a>

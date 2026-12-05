@@ -2,16 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, RotateCcw, X } from "lucide-react";
+import { RotateCcw, X } from "lucide-react";
 import { usePreferencesStore } from "@/store/preferencesStore";
 import { useUIStore } from "@/store/uiStore";
 import { abyssAudio } from "@/lib/audio";
-
-const QUALITIES = [
-  { value: "auto", label: "Auto" },
-  { value: "low", label: "Light" },
-  { value: "high", label: "Full" },
-] as const;
 
 export function PreferencesDialog() {
   const open = useUIStore((state) => state.preferencesOpen);
@@ -20,12 +14,10 @@ export function PreferencesDialog() {
   const ambientVolume = usePreferencesStore((state) => state.ambientVolume);
   const interfaceVolume = usePreferencesStore((state) => state.interfaceVolume);
   const reducedMotion = usePreferencesStore((state) => state.reducedMotion);
-  const quality = usePreferencesStore((state) => state.quality);
   const setSoundEnabled = usePreferencesStore((state) => state.setSoundEnabled);
   const setAmbientVolume = usePreferencesStore((state) => state.setAmbientVolume);
   const setInterfaceVolume = usePreferencesStore((state) => state.setInterfaceVolume);
   const setReducedMotion = usePreferencesStore((state) => state.setReducedMotion);
-  const setQuality = usePreferencesStore((state) => state.setQuality);
   const resetPreferences = usePreferencesStore((state) => state.resetPreferences);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -128,7 +120,7 @@ export function PreferencesDialog() {
 
                 <div className={`mt-5 space-y-4 transition-opacity ${soundEnabled ? "opacity-100" : "opacity-45"}`}>
                   <label className="block">
-                    <span className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.17em] text-mist/60">
+                    <span className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.17em] text-mist/60">
                       <span>Ambient bed</span>
                       <span className="data-value text-foam/70">{Math.round(ambientVolume * 100)}%</span>
                     </span>
@@ -149,7 +141,7 @@ export function PreferencesDialog() {
                     />
                   </label>
                   <label className="block">
-                    <span className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.17em] text-mist/60">
+                    <span className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.17em] text-mist/60">
                       <span>Interface</span>
                       <span className="data-value text-foam/70">{Math.round(interfaceVolume * 100)}%</span>
                     </span>
@@ -177,7 +169,7 @@ export function PreferencesDialog() {
                   <div>
                     <h3 className="text-sm font-medium text-foam">Reduced motion</h3>
                     <p className="mt-1 text-[11px] leading-relaxed text-mist/55">
-                      Shortens camera moves, ambient animation and interface transitions.
+                      Shortens scrolling, ambient animation and interface transitions.
                     </p>
                   </div>
                   <button
@@ -201,31 +193,6 @@ export function PreferencesDialog() {
                 </div>
               </section>
 
-              <section className="rounded-2xl border border-white/[0.07] bg-black/15 p-4">
-                <h3 className="text-sm font-medium text-foam">Render quality</h3>
-                <p className="mt-1 text-[11px] leading-relaxed text-mist/55">
-                  Auto adapts particle density and resolution to the device.
-                </p>
-                <div className="mt-4 grid grid-cols-3 gap-2" role="radiogroup" aria-label="Render quality">
-                  {QUALITIES.map((option) => (
-                    <button
-                      key={option.value}
-                      type="button"
-                      role="radio"
-                      aria-checked={quality === option.value}
-                      onClick={() => setQuality(option.value)}
-                      className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 font-mono text-[9px] uppercase tracking-[0.15em] transition-colors ${
-                        quality === option.value
-                          ? "border-aqua/45 bg-aqua/10 text-foam"
-                          : "border-white/[0.08] bg-white/[0.02] text-mist/50 hover:text-foam"
-                      }`}
-                    >
-                      {quality === option.value ? <Check size={11} /> : null}
-                      {option.label}
-                    </button>
-                  ))}
-                </div>
-              </section>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
@@ -239,7 +206,7 @@ export function PreferencesDialog() {
                     interfaceVolume: 0.55,
                   });
                 }}
-                className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-mist/45 transition-colors hover:text-foam"
+                className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-mist/45 transition-colors hover:text-foam"
               >
                 <RotateCcw size={11} />
                 Restore defaults

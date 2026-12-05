@@ -83,15 +83,15 @@ export default function SciencePage() {
             </ul>
             <Link
               href="/explorer"
-              className="mt-5 inline-flex items-center gap-2 font-mono text-[7.5px] uppercase tracking-[0.14em] text-aqua/65 transition-colors hover:text-aqua"
+              className="mt-5 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-aqua/65 transition-colors hover:text-aqua"
             >
-              Apply it in the explorer
+              Apply it on the dive
               <ArrowUpRight size={10} />
             </Link>
           </div>
         }
       >
-        <p className="font-mono text-[7.5px] uppercase tracking-[0.15em] text-mist/30">
+        <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-mist/30">
           Sources: NOAA · WHOI · Smithsonian · MBARI · WoRMS
         </p>
       </PageHeader>
@@ -121,14 +121,14 @@ export default function SciencePage() {
             {OCEAN_ZONES.map((zone) => (
               <Link
                 key={zone.id}
-                href={`/explorer?zone=${zone.id}`}
+                href={`/explorer#${zone.id}`}
                 className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-white/[0.06] px-4 py-4 transition-colors last:border-0 hover:bg-white/[0.03] sm:gap-6 sm:px-5"
                 style={{
                   background: `linear-gradient(90deg, ${zone.gradient.top}22, transparent 60%)`,
                 }}
               >
                 <span
-                  className="flex h-9 w-9 items-center justify-center rounded-full border font-mono text-[8px]"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border font-mono text-[10.5px]"
                   style={{ borderColor: `${zone.accent}44`, color: zone.accent }}
                 >
                   0{zone.index}
@@ -146,14 +146,14 @@ export default function SciencePage() {
                 </div>
                 <div className="text-right">
                   <p className="data-value text-[10px] text-foam/65">{zone.range}</p>
-                  <p className="mt-1 font-mono text-[6.5px] uppercase tracking-[0.13em] text-mist/25">
+                  <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.13em] text-mist/25">
                     Explore
                   </p>
                 </div>
               </Link>
             ))}
             <div className="border-t border-white/[0.08] bg-black/20 px-5 py-3">
-              <p className="font-mono text-[6.5px] uppercase tracking-[0.14em] text-mist/25">
+              <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-mist/25">
                 Boundaries are conventions · conditions vary by region and season
               </p>
             </div>
@@ -195,7 +195,7 @@ export default function SciencePage() {
                   </span>
                   <div className="mt-6 flex items-baseline justify-between gap-3">
                     <h3 className="font-display text-2xl font-light text-foam">{driver.title}</h3>
-                    <span className="data-value text-[8px] text-mist/40">{driver.value}</span>
+                    <span className="data-value text-[10.5px] text-mist/40">{driver.value}</span>
                   </div>
                   <p className="mt-3 text-[11px] leading-relaxed text-mist/55">{driver.body}</p>
                 </article>
@@ -214,7 +214,7 @@ export default function SciencePage() {
             </div>
             <p className="max-w-md text-[11px] leading-relaxed text-mist/40">
               The charts below are generated from the same illustrative models
-              used in the explorer. They are labelled as models throughout and
+              used on the dive. They are labelled as models throughout and
               should not be read as live sensor data.
             </p>
           </div>
@@ -244,7 +244,7 @@ export default function SciencePage() {
                 className="group flex flex-col rounded-2xl border border-white/[0.08] bg-[#04131b]/70 p-5 transition-colors hover:border-white/[0.16] sm:p-6"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-[7px] uppercase tracking-[0.18em] text-mist/30">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-mist/30">
                     {String(index + 1).padStart(2, "0")} · {topic.category}
                   </span>
                   <span className="h-1 w-1 rounded-full bg-aqua/50" />
@@ -267,7 +267,7 @@ export default function SciencePage() {
                   href={topic.source.url}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="mt-5 inline-flex items-center gap-1.5 pt-3 font-mono text-[7px] uppercase tracking-[0.13em] text-mist/30 transition-colors hover:text-aqua/80"
+                  className="mt-5 inline-flex items-center gap-1.5 pt-3 font-mono text-[10px] uppercase tracking-[0.13em] text-mist/30 transition-colors hover:text-aqua/80"
                 >
                   {topic.source.label}
                   <ArrowUpRight size={9} />
@@ -374,7 +374,7 @@ export default function SciencePage() {
               </p>
             </div>
             <Link href="/explorer" className="btn-primary shrink-0">
-              Open the explorer
+              Start the dive
               <ArrowDown size={12} />
             </Link>
           </div>

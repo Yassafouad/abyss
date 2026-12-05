@@ -13,7 +13,6 @@ export function recordSighting(creatureId: string): boolean {
   if (!creature) return false;
 
   useExplorationStore.getState().setSelectedCreature(creatureId);
-  useExplorationStore.getState().setCameraMode("focus");
 
   const isNew = useDiscoveryStore.getState().discoverCreature(creatureId);
   if (isNew) {
@@ -30,5 +29,4 @@ export function recordSighting(creatureId: string): boolean {
 
 export function clearSighting() {
   useExplorationStore.getState().setSelectedCreature(null);
-  useExplorationStore.getState().setCameraMode("free");
 }

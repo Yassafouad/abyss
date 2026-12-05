@@ -60,12 +60,12 @@ function QuizCard({
             <Trophy size={17} strokeWidth={1.3} />
           )}
         </span>
-        <span className="rounded-full border border-white/10 bg-white/[0.025] px-2.5 py-1 font-mono text-[7px] uppercase tracking-[0.16em] text-mist/45">
+        <span className="rounded-full border border-white/10 bg-white/[0.025] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-mist/45">
           {quiz.level}
         </span>
       </div>
 
-      <p className="mt-7 font-mono text-[7.5px] uppercase tracking-[0.19em] text-mist/35">
+      <p className="mt-7 font-mono text-[10px] uppercase tracking-[0.19em] text-mist/35">
         {quiz.subtitle}
       </p>
       <h2 className="mt-2 font-display text-3xl font-light leading-tight text-foam">
@@ -77,7 +77,7 @@ function QuizCard({
 
       <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.07]">
         <div className="bg-[#061722] px-3.5 py-3">
-          <p className="font-mono text-[6.5px] uppercase tracking-[0.15em] text-mist/30">
+          <p className="font-mono text-[9.5px] uppercase tracking-[0.15em] text-mist/30">
             Questions
           </p>
           <p className="data-value mt-1.5 text-sm text-foam/85">
@@ -85,7 +85,7 @@ function QuizCard({
           </p>
         </div>
         <div className="bg-[#061722] px-3.5 py-3">
-          <p className="font-mono text-[6.5px] uppercase tracking-[0.15em] text-mist/30">
+          <p className="font-mono text-[9.5px] uppercase tracking-[0.15em] text-mist/30">
             XP / correct
           </p>
           <p className="data-value mt-1.5 text-sm text-foam/85">
@@ -96,7 +96,7 @@ function QuizCard({
 
       <div className="mt-5">
         <div className="flex items-center justify-between gap-3">
-          <p className="font-mono text-[7px] uppercase tracking-[0.15em] text-mist/35">
+          <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-mist/35">
             {completed ? "Personal best" : "Not yet attempted"}
           </p>
           {completed ? (
@@ -117,12 +117,12 @@ function QuizCard({
           />
         </div>
         {completed ? (
-          <p className="mt-2 font-mono text-[6.5px] uppercase tracking-[0.12em] text-mist/25">
+          <p className="mt-2 font-mono text-[9.5px] uppercase tracking-[0.12em] text-mist/25">
             {percent}% · {result?.attempts}{" "}
             {result?.attempts === 1 ? "attempt" : "attempts"}
           </p>
         ) : (
-          <p className="mt-2 font-mono text-[6.5px] uppercase tracking-[0.12em] text-mist/25">
+          <p className="mt-2 font-mono text-[9.5px] uppercase tracking-[0.12em] text-mist/25">
             Explanations after every answer
           </p>
         )}
@@ -199,7 +199,7 @@ export function QuizOverview({ onStart }: { onStart: (quizId: string) => void })
               XP is awarded for improving your personal best, with a one-time
               bonus for a perfect score.
             </p>
-            <p className="mt-4 inline-flex items-center gap-2 font-mono text-[7px] uppercase tracking-[0.14em] text-aqua/60">
+            <p className="mt-4 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-aqua/60">
               <Lightbulb size={10} />
               No repeat farming
             </p>
@@ -215,7 +215,7 @@ export function QuizOverview({ onStart }: { onStart: (quizId: string) => void })
               Three levels. One ocean.
             </h2>
           </div>
-          <div className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[7px] uppercase tracking-[0.14em] text-mist/30">
+          <div className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.14em] text-mist/30">
             <span className="inline-flex items-center gap-1.5">
               <Check size={9} /> Instant explanation
             </span>

@@ -91,7 +91,7 @@ export function JournalDashboard() {
 
   const exportJournal = () => {
     const payload = {
-      app: "ABYSS — Into the Unknown",
+      app: "ABYSS — Life at Every Depth",
       exportedAt: new Date().toISOString(),
       storage: "local browser journal",
       xp,

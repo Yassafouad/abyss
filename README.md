@@ -1,4 +1,4 @@
-# ABYSS — Into the Unknown
+# ABYSS — Life at Every Depth
 
 A marine science site that takes you from the sunlit surface to the hadal trenches.
 Scroll through five depth zones, meet 24 photographed species in the field guide,

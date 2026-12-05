@@ -27,7 +27,7 @@ const mono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "ABYSS — Into the Unknown",
+    default: "ABYSS — Life at Every Depth",
     template: "%s — ABYSS",
   },
   description:
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "ABYSS" }],
   openGraph: {
-    title: "ABYSS — Into the Unknown",
+    title: "ABYSS — Life at Every Depth",
     description:
       "An immersive underwater exploration and marine science experience.",
     type: "website",

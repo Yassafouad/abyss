@@ -97,7 +97,7 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col gap-4 border-t border-white/[0.07] pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-mist/30">
-            © 2026 ABYSS · Into the Unknown
+            © 2026 ABYSS · Life at Every Depth
           </p>
           <p className="max-w-xl font-mono text-[10.5px] leading-relaxed tracking-[0.08em] text-mist/30">
             Photos by NOAA and contributors on Wikimedia Commons, credited on

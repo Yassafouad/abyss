@@ -2,7 +2,7 @@
   "name": "abyss",
   "version": "1.0.0",
   "private": true,
-  "description": "ABYSS — Into the Unknown. A marine science site with real photographs, from the surface to the trenches.",
+  "description": "ABYSS — Life at Every Depth. A marine science site with real photographs, from the surface to the trenches.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

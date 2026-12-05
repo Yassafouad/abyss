@@ -79,8 +79,8 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
               <span className="font-display text-[22px] font-medium leading-none tracking-[0.25em] text-foam">
                 ABYSS
               </span>
-              <span className="mt-1 hidden font-mono text-[9.5px] uppercase tracking-[0.32em] text-mist/45 sm:block">
-                Into the unknown
+              <span className="mt-1 hidden font-mono text-[9.5px] uppercase tracking-[0.2em] text-mist/45 sm:block">
+                A field guide to the ocean
               </span>
             </span>
           </Link>

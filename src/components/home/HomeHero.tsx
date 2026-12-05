@@ -46,22 +46,22 @@ export function HomeHero() {
             </div>
 
             <h1
-              className="display-title mt-7 text-[clamp(4.4rem,13vw,11.5rem)] text-foam"
-              aria-label="Into the unknown"
+              className="display-title mt-7 text-[clamp(3.6rem,10.5vw,9.75rem)] text-foam"
+              aria-label="Life at every depth"
             >
-              Into the
+              Life at
               <br />
               <span className="relative inline-block italic text-[#b7fff2]">
-                unknown
+                every depth
                 <span
-                  className="absolute -bottom-2 left-0 h-px w-full bg-gradient-to-r from-aqua/60 via-aqua/20 to-transparent"
+                  className="absolute -bottom-4 left-0 h-px w-full bg-gradient-to-r from-aqua/60 via-aqua/20 to-transparent"
                   aria-hidden="true"
                 />
               </span>
               <span className="text-aqua/60">.</span>
             </h1>
 
-            <p className="mt-8 max-w-xl text-balance text-sm font-light leading-relaxed text-mist/75 sm:text-base">
+            <p className="mt-10 max-w-xl text-balance text-sm font-light sm:mt-12 leading-relaxed text-mist/75 sm:text-base">
               Descend through five depth zones, meet the animals that survive
               there and learn how the ocean works. A field guide and a living
               dive, built on published marine science.
